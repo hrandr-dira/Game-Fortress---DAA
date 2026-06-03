@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚔️ FORTRESS ETERNAL — Ultra Hardcore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="particles"></div>
+<div id="speedClearBanner"><div class="sc-title">⚡ SPEED CLEAR!</div><div class="sc-bonus" id="scBonusText">+0 Emas</div></div>
+<div id="pathChangeBanner">
+  <div id="pathChangeTitle">🗺 JALUR BARU</div>
+  <div id="pathChangeSub">⚠ MENARA DI JALUR BARU AKAN MATI — SEGERA JUAL!</div>
+</div>
+<div id="synergyBadge" class="synergy-badge">🔥❄️ PELELEHAN! ×2 DMG</div>
+
+<div id="overlay">
+  <div class="overlay-title">FORTRESS ETERNAL</div>
+  <div class="overlay-sub">Ultra Hardcore — Mode Pertempuran</div>
+  <div class="legend">
+    <div class="legend-item">🏹 Panah — Serangan Cepat</div>
+    <div class="legend-item">💣 Kanon — Artileri Berat</div>
+    <div class="legend-item">🔥 Penyihir Api — Area Bakar</div>
+    <div class="legend-item">❄️ Penyihir Es — Perlambat</div>
+    <div class="legend-item">⚡ Listrik — Rantai Petir</div>
+    <div class="legend-item">✨ Cahaya — Tembus Perisai</div>
+  </div>
+  <div style="color:#aa88dd;font-size:11px;text-align:center;margin-bottom:20px;max-width:440px;line-height:1.8;">
+    Musuh semakin tebal secara <strong style="color:#ff5544">eksponensial</strong> tiap babak! 💰 <strong style="color:#39ff14">Gaji cair</strong> hanya setelah babak bersih!<br>
+    🗺 <strong style="color:#ff9900">Jalur musuh BERUBAH</strong> di babak 4 dan 7 — menara yang strategis bisa mendadak jadi rongsokan!<br>
+    Menara di jalur baru akan otomatis hancur & refund 70%. Pantau preview jalur berikutnya di arena!
+  </div>
+  <button class="overlay-btn" onclick="startGame()">⚔️ MULAI PERTEMPURAN</button>
+</div>
+
+<header>
+  <h1>⚔ FORTRESS ETERNAL ⚔</h1>
+  <p>Ultra Hardcore Tower Defense — v5.0 | 10 Babak | Jalur Dinamis + Gaji per Babak</p>
+</header>
+
+<div id="game-wrapper">
+  <canvas id="gameCanvas" width="700" height="520"></canvas>
+  <div id="panel">
+    <div class="panel-box">
+      <div class="panel-title">📊 Status Benteng</div>
+      <div class="stat-row"><span class="stat-label">💰 Emas</span><span class="stat-val" id="goldVal">200</span></div>
+      <div class="stat-row"><span class="stat-label">❤️ HP</span><span class="stat-val red" id="hpVal">20</span></div>
+      <div class="hp-bar-wrap"><div id="hpBar" style="width:100%"></div></div>
+      <div class="stat-row"><span class="stat-label">🌊 Gelombang</span><span class="stat-val blue" id="waveVal">0</span></div>
+      <div class="stat-row"><span class="stat-label">💀 Tewas</span><span class="stat-val" id="killVal">0</span></div>
+      <div class="stat-row"><span class="stat-label">🗺 Jalur</span><span class="stat-val" id="pathVal" style="color:#44ff88;font-size:11px;">Zig-Zag Klasik</span></div>
+      <div class="stat-row"><span class="stat-label">💵 Gaji Babak</span><span class="stat-val" id="salaryVal" style="color:#39ff14">—</span></div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">🏰 Bangun Menara</div>
+      <div class="tower-grid" id="towerGrid"></div>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">⚔ Aksi</div>
+      <button class="btn btn-upgrade" id="upgradeBtn" onclick="upgradeSelected()" disabled>⬆ Tingkatkan</button>
+      <button class="btn btn-sell" id="sellBtn" onclick="sellSelected()" disabled>💰 Jual Menara</button>
+    </div>
+    <div class="panel-box">
+      <div class="panel-title">📖 Info</div>
+      <div id="infoBox">Pilih kartu menara lalu klik area hijau untuk membangun.</div>
+    </div>
+    <div id="waveTimerBox">
+      <div class="timer-label">Gelombang Berikutnya</div>
+      <div id="waveTimerCount">—</div>
+      <div id="nextWavePreview">Goblin ×8</div>
+      <div id="salaryPreview" style="font-size:10px;color:#39ff14;margin-top:3px;">💵 Gaji: —</div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
